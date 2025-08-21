@@ -24,34 +24,30 @@ public class Main {
         System.out.println("------Personal Finance Tracker------");
         boolean isRunning = true;
         while(isRunning){
-            System.out.println("What would you like to do? \n1.Add Income\n2.Add Expense\n3.View Recent Transactions" +
-                    "\n4.View Summary by Category\n5. View All Transactions\n6.Save and Exit\nEnter Your Choice:");
+            System.out.println("""
+                    What would you like to do?\s
+                    1.Add Income
+                    2.Add Expense
+                    3.View Recent Transactions\
+                    
+                    4.View Summary by Category
+                    5. View All Transactions
+                    6.Save and Exit
+                    Enter Your Choice:""");
             int input = Integer.parseInt(reader.readLine());
 
             switch (input){
-                case 1 ->{
-                    readInputs(account, reader, TransactionType.INCOME, fileManager);
-                }
-                case 2-> {
-                    readInputs(account, reader, TransactionType.EXPENSE, fileManager);
-                }
-                case 3 ->{
-                    displayTransactions(account.getRecentTransactionsList(), "Recent Transactions");
-                }
-                case 4 -> {
-                    displayExpenseSummary(fileManager.getAllTransactionsFromFile());
-                }
-                case 5 ->{
-                    displayTransactions(fileManager.getAllTransactionsFromFile(), "All Transactions from file");
-                }
+                case 1 -> readInputs(account, reader, TransactionType.INCOME, fileManager);
+                case 2-> readInputs(account, reader, TransactionType.EXPENSE, fileManager);
+                case 3 -> displayTransactions(account.getRecentTransactionsList(), "Recent Transactions");
+                case 4 -> displayExpenseSummary(fileManager.getAllTransactionsFromFile());
+                case 5 -> displayTransactions(fileManager.getAllTransactionsFromFile(), "All Transactions from file");
                 case 6 -> {
                     System.out.println("All transactions have been saved automatically!");
                     System.out.println("Goodbye!");
                     isRunning = false;
                 }
-                default -> {
-                    System.out.println("Please Enter a Valid Choice");
-                }
+                default -> System.out.println("Please Enter a Valid Choice");
             }
         }
     }
