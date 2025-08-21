@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Account {
 
-    private List<Transaction> transactionsList = new ArrayList<>();
+    private final List<Transaction> transactionsList = new ArrayList<>();
 
     public  void addTransaction(Transaction transaction){
         transactionsList.add(transaction);
